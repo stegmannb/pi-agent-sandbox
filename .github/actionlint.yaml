@@ -1,5 +1,5 @@
 self-hosted-runner:
   labels:
-    - k8s-executor-small
-    - k8s-executor-medium
+    - ci-small
+    - ci-large
     - amd64

@@ -25,10 +25,6 @@ EXPECTED_CHECKS = [
 CHECKOUT_ACTION = (
     "https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
 )
-RUNNER_IMAGE = (
-    "git.forest-arowana.ts.net/bastian/forgejo-runner-k8s@"
-    "sha256:f038e4345561f4b0bb82bc31c9f6779394db574287779a437f261b7ec409e826"
-)
 EXPECTED_DECLARATION = {
     "schema": 1,
     "tier": 0,
@@ -363,19 +359,13 @@ def validate_ci_job(name: str, job: Any) -> None:
         raise PolicyError(f"required ci job {name} must not be conditional")
     if "continue-on-error" in job:
         raise PolicyError(f"required ci job {name} must fail closed")
-    if set(job) != {"runs-on", "timeout-minutes", "container", "steps"}:
+    if set(job) != {"runs-on", "timeout-minutes", "steps"}:
         raise PolicyError(f"required ci job {name} shape must be exact")
-    if job.get("runs-on") != [
-        "k8s-executor-medium" if name == "test" else "k8s-executor-small",
-        "amd64",
-    ]:
+    if job.get("runs-on") != ["ci-large" if name == "test" else "ci-small", "amd64"]:
         raise PolicyError(f"ci job {name} must use the approved runner")
     timeout = CI_GATE_SPECS[name][3]
     if job.get("timeout-minutes") != timeout:
         raise PolicyError(f"ci job {name} timeout must be exact")
-    if job.get("container") != {"image": RUNNER_IMAGE}:
-        raise PolicyError(f"ci job {name} container must be approved and immutable")
-
     steps = job.get("steps")
     if not isinstance(steps, list) or len(steps) != 3:
         raise PolicyError(f"ci job {name} must contain exactly three steps")
