@@ -30,10 +30,10 @@ HL-0198.
 
 After merge, the Owner must configure and read back `main` protection: direct
 and administrator pushes disabled, one current approval from
-`Bastian/Reviewers`, stale approvals dismissed, unresolved change requests and
-official review requests blocking, all six exact contexts required, and only
-rebase/fast-forward merge paths enabled. Repeat the administrative readback
-after Forgejo upgrades, protection changes, and by 2027-01-06.
+`Bastian/Reviewers`, stale approvals dismissed, unresolved change requests
+blocking, open review requests not blocking, all six exact contexts required,
+and only rebase/fast-forward merge paths enabled. Repeat the administrative
+readback after Forgejo upgrades, protection changes, and by 2027-01-06.
 
 ## GitHub synchronization
 
